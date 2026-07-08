@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-color: #080808;
+  --text-color: #F3F4F6;
+  --scrollbar-bg: #080808;
+  --scrollbar-thumb: #222;
+  
+  --glass-bg: rgba(18, 18, 18, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-premium-bg: linear-gradient(135deg, rgba(20, 20, 20, 0.8) 0%, rgba(10, 10, 10, 0.9) 100%);
+  --text-glow-val: 0 0 15px rgba(126, 217, 87, 0.5);
+  
+  --aurora-grad: radial-gradient(circle at 20% 30%, rgba(126, 217, 87, 0.15) 0%, transparent 40%),
+                 radial-gradient(circle at 80% 70%, rgba(126, 217, 87, 0.1) 0%, transparent 45%);
+}
+
+html.light-mode {
+  --bg-color: #F5F7FA;
+  --text-color: #2D3748;
+  --scrollbar-bg: #E2E8F0;
+  --scrollbar-thumb: #CBD5E0;
+  
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-premium-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 244, 248, 0.95) 100%);
+  --text-glow-val: 0 0 10px rgba(126, 217, 87, 0.35);
+  
+  --aurora-grad: radial-gradient(circle at 20% 30%, rgba(126, 217, 87, 0.06) 0%, transparent 40%),
+                 radial-gradient(circle at 80% 70%, rgba(126, 217, 87, 0.04) 0%, transparent 45%);
+}
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --color-primary: #7ED957;
+  --color-secondary: #121212;
+  --color-accent: #FFFFFF;
+  --color-dark-gray: #0D0D0D;
+  --color-light-gray: #1E1E1E;
+  --color-golf-green: #7ED957;
+  --color-gold: #D4AF37;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Base resets & scrollbar styles */
+html {
+  scroll-behavior: auto; /* Handled by Lenis */
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7ED957;
+}
+
+/* Custom styles for luxury effects */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.glass-premium {
+  background: var(--glass-premium-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(126, 217, 87, 0.15);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.text-glow {
+  text-shadow: var(--text-glow-val);
+}
+
+.text-glow-white {
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.glow-border {
+  transition: all 0.3s ease;
+}
+.glow-border:hover {
+  border-color: #7ED957;
+  box-shadow: 0 0 20px rgba(126, 217, 87, 0.35);
+}
+
+.aurora-bg {
+  background: var(--aurora-grad);
+  transition: background 0.4s ease;
+}
+
+.bg-radial-theme {
+  background: radial-gradient(circle, transparent 20%, var(--bg-color) 100%);
+  transition: background 0.4s ease;
+}
+
+.btn-luxury {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-luxury::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -50%) scale(0);
+  border-radius: 50%;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-luxury:hover::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Custom Cursor styling */
+.cursor-follower {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid rgba(126, 217, 87, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+}
+
+.cursor-follower.hovering {
+  width: 56px;
+  height: 56px;
+  background-color: rgba(126, 217, 87, 0.15);
+  border-color: #7ED957;
+}
+
+.cursor-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background-color: #7ED957;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Lenis smooth scrolling layout compatibility */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------
+   LIGHT MODE SPECIFIC GLOBAL OVERRIDES
+   ---------------------------------------------------- */
+html.light-mode h1,
+html.light-mode h2,
+html.light-mode h3,
+html.light-mode h4,
+html.light-mode h5,
+html.light-mode h6,
+html.light-mode .text-white {
+  color: #1A202C !important;
+}
+
+html.light-mode p,
+html.light-mode .text-white\/60,
+html.light-mode .text-white\/70 {
+  color: #4A5568 !important;
+}
+
+html.light-mode .text-white\/80 {
+  color: #2D3748 !important;
+}
+
+html.light-mode .text-white\/40,
+html.light-mode .text-white\/50,
+html.light-mode .text-white\/30 {
+  color: #718096 !important;
+}
+
+html.light-mode .bg-\[\#080808\]\/75 {
+  background-color: rgba(255, 255, 255, 0.75) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light-mode .glass-premium p,
+html.light-mode .glass p {
+  color: #4A5568 !important;
+}
+
+html.light-mode .bg-light-gray,
+html.light-mode .bg-\[\#121212\] {
+  background-color: #EDF2F7 !important;
+}
+
+html.light-mode .bg-\[\#080808\] {
+  background-color: var(--bg-color) !important;
+}
+
+html.light-mode .bg-\[\#050505\] {
+  background-color: #EDF2F7 !important;
+}
+
+html.light-mode input,
+html.light-mode select,
+html.light-mode textarea {
+  background-color: #EDF2F7 !important;
+  color: #1A202C !important;
+  border-color: #CBD5E0 !important;
+}
+
+html.light-mode input::placeholder,
+html.light-mode textarea::placeholder {
+  color: #A0AEC0 !important;
+}
+
+html.light-mode .border-white\/5,
+html.light-mode .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light-mode .btn-luxury {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+html.light-mode .glass-premium,
+html.light-mode .glass {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+}
+
+.nav-link-inactive {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+html.light-mode .nav-link-inactive {
+  color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Cascade overrides to preserve high-contrast white text inside dark image cards and overlays in light mode */
+html.light-mode .group h3.text-white,
+html.light-mode .group .text-white,
+html.light-mode .group h3,
+html.light-mode .bg-gradient-to-t h3,
+html.light-mode .bg-gradient-to-t p,
+html.light-mode .bg-black\/40 h3,
+html.light-mode .bg-black\/40 p,
+html.light-mode .bg-black\/50 h3,
+html.light-mode .bg-black\/50 p,
+html.light-mode .group-hover\:text-primary {
+  color: #ffffff !important;
+}
+
+html.light-mode .group-hover\:text-primary:hover {
+  color: #7ED957 !important;
+}
+
+html.light-mode .bg-gradient-to-t p.text-white\/60,
+html.light-mode .bg-gradient-to-t .text-white\/60,
+html.light-mode .group p.text-white\/60 {
+  color: rgba(255, 255, 255, 0.7) !important;
+}

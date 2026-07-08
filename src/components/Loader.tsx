@@ -9,6 +9,15 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
   const [progress, setProgress] = useState(0)
   const [isCompleted, setIsCompleted] = useState(false)
 
+  // Detect theme configuration on loader mount
+  const [isLightMode, setIsLightMode] = useState(() => {
+    const savedTheme = localStorage.getItem('theme')
+    if (savedTheme) {
+      return savedTheme === 'light'
+    }
+    return true // Default is Light Mode
+  })
+
   useEffect(() => {
     // Smooth loader progress counter
     const startTime = Date.now()
@@ -17,7 +26,7 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
     const updateProgress = () => {
       const elapsed = Date.now() - startTime
       const currentProgress = Math.min(Math.floor((elapsed / duration) * 100), 100)
-      
+
       setProgress(currentProgress)
 
       if (currentProgress < 100) {
@@ -40,10 +49,18 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
           key="loader-container"
           initial={{ opacity: 1 }}
           exit={{ y: '-100%', transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } }}
-          className="fixed inset-0 bg-[#080808] z-[99999] flex flex-col items-center justify-center"
+          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center transition-colors duration-300"
+          style={{ backgroundColor: isLightMode ? '#F5F7FA' : '#080808' }}
         >
           {/* Neon gradient background radial glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-radial from-[#7ED957]/10 to-transparent blur-[120px] pointer-events-none" />
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-radial to-transparent blur-[120px] pointer-events-none"
+            style={{
+              backgroundImage: isLightMode
+                ? 'radial-gradient(circle, rgba(126,217,87,0.06) 0%, transparent 70%)'
+                : 'radial-gradient(circle, rgba(126,217,87,0.1) 0%, transparent 70%)'
+            }}
+          />
 
           <div className="relative flex flex-col items-center">
             {/* Spinning glowing ring */}
@@ -53,7 +70,7 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
                   cx="64"
                   cy="64"
                   r="58"
-                  stroke="rgba(255, 255, 255, 0.03)"
+                  stroke={isLightMode ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.03)'}
                   strokeWidth="2"
                   fill="transparent"
                 />
@@ -78,7 +95,9 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
                   transition={{ repeat: Infinity, duration: 2.5, ease: 'linear' }}
                   className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg relative overflow-hidden"
                   style={{
-                    boxShadow: 'inset -3px -3px 8px rgba(0,0,0,0.15), 0 0 15px rgba(255,255,255,0.8)'
+                    boxShadow: isLightMode
+                      ? 'inset -3px -3px 8px rgba(0,0,0,0.1), 0 4px 15px rgba(0,0,0,0.06)'
+                      : 'inset -3px -3px 8px rgba(0,0,0,0.15), 0 0 15px rgba(255,255,255,0.8)'
                   }}
                 >
                   {/* Procedural golf dimples on loader ball */}
@@ -99,35 +118,27 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
               transition={{ delay: 0.2, duration: 0.5 }}
               className="mt-8 text-center"
             >
-              <h1 className="font-heading text-3xl font-extrabold tracking-[0.25em]" style={{ color: '#ffffff' }}>
+              <h1 className="font-heading text-3xl font-extrabold tracking-[0.25em]" style={{ color: isLightMode ? '#1A202C' : '#ffffff' }}>
                 BROKEN <span className="text-primary">TEES</span>
               </h1>
-              <p className="text-[10px] tracking-[0.4em] uppercase mt-2" style={{ color: 'rgba(255,255,255,0.4)' }}>
+              <p className="text-[10px] tracking-[0.4em] uppercase mt-2" style={{ color: isLightMode ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.4)' }}>
                 Mobile Fun Simulator
               </p>
             </motion.div>
- 
+
             {/* Loading Percentage Counter */}
-            <div className="mt-12 overflow-hidden h-14 flex items-center justify-center">
-              <motion.span 
-                key={progress}
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                className="font-heading text-4xl font-light tracking-wide"
-                style={{ color: 'rgba(255,255,255,0.8)' }}
+            <div className="mt-12 h-14 flex items-center justify-center mb-8">
+              <span
+                className="font-heading text-4xl font-extrabold tracking-wide"
+                style={{ color: isLightMode ? '#1A202C' : 'rgba(255,255,255,0.85)' }}
               >
                 {progress}%
-              </motion.span>
+              </span >
             </div>
           </div>
- 
+
           {/* Loader status bar bottom */}
-          <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex items-center gap-3">
-            <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-            <span className="text-[10px] tracking-[0.3em] uppercase font-medium" style={{ color: 'rgba(255,255,255,0.3)' }}>
-              Initializing Immersive Experience
-            </span>
-          </div>
+
         </motion.div>
       )}
     </AnimatePresence>

@@ -10,17 +10,22 @@
         const savedTheme = localStorage.getItem('theme');
         if (savedTheme === 'dark') {
           document.documentElement.classList.remove('light-mode');
-          document.documentElement.style.backgroundColor = '#080808';
         } else {
           document.documentElement.classList.add('light-mode');
-          document.documentElement.style.backgroundColor = '#F5F7FA';
         }
       })();
     </script>
     <style>
+      /* Instant head styling matching theme selector to prevent flashes on first paint */
       html, body {
         margin: 0;
         padding: 0;
+        background-color: #F5F7FA; /* Light mode default */
+        transition: background-color 0.3s ease;
+      }
+      
+      html:not(.light-mode), html:not(.light-mode) body {
+        background-color: #080808; /* Dark mode fallback */
       }
     </style>
   </head>

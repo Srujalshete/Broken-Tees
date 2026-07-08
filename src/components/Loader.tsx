@@ -10,7 +10,7 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
   const [isCompleted, setIsCompleted] = useState(false)
 
   // Detect theme configuration on loader mount
-  const [isLightMode, setIsLightMode] = useState(() => {
+  const [isLightMode] = useState(() => {
     const savedTheme = localStorage.getItem('theme')
     if (savedTheme) {
       return savedTheme === 'light'
